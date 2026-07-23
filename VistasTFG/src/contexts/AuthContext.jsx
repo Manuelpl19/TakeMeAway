@@ -7,8 +7,7 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
-
-  // Al montar, comprueba si hay token y carga usuario
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (token) {
@@ -17,9 +16,21 @@ export function AuthProvider({ children }) {
         .catch(() => {
           localStorage.removeItem('token');
           setUser(null);
-        });
+        })
+        .finally(() => setLoading(false)); 
+    } else {
+      setLoading(false); 
     }
   }, []);
+
+  // ... login, register, logout igual que ahora ...
+
+  return (
+    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
 
   const login = async (credentials) => {
     const { data } = await api.post('/login', credentials);
@@ -51,7 +62,7 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
+
 
 export function useAuth() {
   const ctx = useContext(AuthContext);

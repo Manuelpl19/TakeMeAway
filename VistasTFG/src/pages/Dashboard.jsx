@@ -185,6 +185,18 @@ export default function Dashboard() {
     }
   };
 
+
+  const handleNewTrip = () => {
+    setDestination(null);
+    setAddress('');
+    setDrivers([]);
+    setSelectedDriver(null);
+    setTripConfirmed(false);
+    setPaymentLink('');
+    setError('');
+};
+
+
   // Confirmar Viaje
   const handleConfirmTrip = async () => {
     if (!selectedDriver) return;
@@ -217,7 +229,7 @@ export default function Dashboard() {
   if (!userLocation) return <div className="flex h-screen items-center justify-center">Cargando mapa...</div>;
 
   return (
-    <div className="flex h-[calc(100vh-64px)]">
+    <div className="flex h-[calc(100vh-64px)] lg:h-[calc(100vh-80px)]">
       
       {/* ---------------- PANEL IZQUIERDO ---------------- */}
       <div className="w-full md:w-1/3 p-6 bg-white shadow-xl z-10 overflow-y-auto">
@@ -321,10 +333,7 @@ export default function Dashboard() {
                 
                 {paymentLink && <QRPayment url={paymentLink} />}
                 
-                <button 
-                    onClick={() => window.location.reload()} 
-                    className="mt-6 text-sm text-gray-500 underline"
-                >
+                <button onClick={handleNewTrip} className="mt-6 text-sm text-gray-500 underline">
                     Pedir otro viaje
                 </button>
             </div>
