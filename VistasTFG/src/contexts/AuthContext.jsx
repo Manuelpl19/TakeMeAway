@@ -8,6 +8,7 @@ export function AuthProvider({ children }) {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (token) {
@@ -17,20 +18,11 @@ export function AuthProvider({ children }) {
           localStorage.removeItem('token');
           setUser(null);
         })
-        .finally(() => setLoading(false)); 
+        .finally(() => setLoading(false));
     } else {
-      setLoading(false); 
+      setLoading(false);
     }
   }, []);
-
-  // ... login, register, logout igual que ahora ...
-
-  return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
-      {children}
-    </AuthContext.Provider>
-  );
-}
 
   const login = async (credentials) => {
     const { data } = await api.post('/login', credentials);
@@ -40,13 +32,9 @@ export function AuthProvider({ children }) {
   };
 
   const register = async (payload) => {
-    // Llamamos al endpoint público de registro
     const { data } = await api.post('/register', payload);
-
-    // Asumimos respuesta { user: {...}, token: '...' }
     localStorage.setItem('token', data.token);
     setUser(data.user);
-
     navigate('/', { replace: true });
   };
 
@@ -58,11 +46,11 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );
-
+}
 
 export function useAuth() {
   const ctx = useContext(AuthContext);
