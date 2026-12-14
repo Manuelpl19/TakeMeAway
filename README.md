@@ -6,7 +6,7 @@
 
 > **Plataforma integral de reserva de transporte privado con geolocalización en tiempo real.**
 
-🔗 **[VER DEMO EN VIVO](AQUÍ_PON_TU_URL_DE_PRODUCCION)**
+> ℹ️ El backend está alojado en el plan gratuito de Render: si lleva un rato sin uso, la primera petición puede tardar unos segundos en despertar el servidor.
 
 ---
 
