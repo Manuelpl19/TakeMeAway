@@ -34,8 +34,8 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        $user = Usuario::where('email', $req->email)->firstOrFail();
-        if (! Hash::check($req->password, $user->password)) {
+        $user = Usuario::where('email', $req->email)->first();
+        if (! $user || ! Hash::check($req->password, $user->password)) {
             return response()->json(['message'=>'Credenciales inválidas'], 401);
         }
 
