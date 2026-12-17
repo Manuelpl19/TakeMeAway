@@ -11,14 +11,25 @@ export default function LoginPage() {
   const handleChange = e =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = async e => {
-    e.preventDefault();
+  const DEMO = { email: 'demo@takemeaway.com', password: 'demo1234' };
+
+  const doLogin = async credentials => {
     try {
-      await login(form);
+      await login(credentials);
       navigate('/dashboard');
     } catch {
       setError('Credenciales inválidas');
     }
+  };
+
+  const handleSubmit = e => {
+    e.preventDefault();
+    doLogin(form);
+  };
+
+  const loginAsGuest = () => {
+    setForm(DEMO);
+    doLogin(DEMO);
   };
 
   return (
@@ -80,6 +91,19 @@ export default function LoginPage() {
             Entrar
           </button>
         </form>
+
+        <div className="mt-6 pt-5 border-t border-gray-300 text-center">
+          <button
+            type="button"
+            onClick={loginAsGuest}
+            className="w-full py-2 bg-black text-white rounded-md hover:bg-gray-800 transition duration-200"
+          >
+            Entrar como invitado
+          </button>
+          <p className="mt-2 text-xs text-gray-600">
+            Cuenta demo: demo@takemeaway.com / demo1234
+          </p>
+        </div>
       </div>
     </div>
   );

@@ -5,6 +5,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import Navbar       from './components/Navbar.jsx';
 import Footer       from './components/Footer.jsx';
 import RequireAuth  from './components/RequireAuth.jsx';
+import ServerWakeBanner from './components/ServerWakeBanner.jsx';
 
 // Páginas
 import Login        from './pages/Login.jsx';
@@ -20,6 +21,7 @@ export default function App() {
   return (
     <>
       <Navbar />
+      <ServerWakeBanner />
 
       <Routes>
         {/* --- RUTAS PÚBLICAS (Las ve cualquiera) --- */}
