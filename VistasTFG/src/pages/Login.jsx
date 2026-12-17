@@ -6,6 +6,7 @@ export default function LoginPage() {
   const { login } = useAuth();
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   const handleChange = e =>
@@ -14,11 +15,20 @@ export default function LoginPage() {
   const DEMO = { email: 'demo@takemeaway.com', password: 'demo1234' };
 
   const doLogin = async credentials => {
+    setError('');
+    setLoading(true);
     try {
       await login(credentials);
       navigate('/dashboard');
-    } catch {
-      setError('Credenciales inválidas');
+    } catch (err) {
+      const status = err.response?.status;
+      setError(
+        status === 401 || status === 422
+          ? 'Credenciales inválidas'
+          : 'El servidor está arrancando. Espera unos segundos y vuelve a intentarlo.'
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -86,9 +96,10 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            className="w-full py-2 border border-black text-black rounded-md hover:bg-black hover:text-white transition duration-200"
+            disabled={loading}
+            className="w-full py-2 border border-black text-black rounded-md hover:bg-black hover:text-white transition duration-200 disabled:opacity-50"
           >
-            Entrar
+            {loading ? 'Entrando…' : 'Entrar'}
           </button>
         </form>
 
@@ -96,9 +107,10 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={loginAsGuest}
-            className="w-full py-2 bg-black text-white rounded-md hover:bg-gray-800 transition duration-200"
+            disabled={loading}
+            className="w-full py-2 bg-black text-white rounded-md hover:bg-gray-800 transition duration-200 disabled:opacity-50"
           >
-            Entrar como invitado
+            {loading ? 'Entrando… (puede tardar ~30 s)' : 'Entrar como invitado'}
           </button>
           <p className="mt-2 text-xs text-gray-600">
             Cuenta demo: demo@takemeaway.com / demo1234
